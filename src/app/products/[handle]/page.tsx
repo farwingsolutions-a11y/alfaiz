@@ -5,6 +5,7 @@ import { Icon } from '@/components/Icons';
 import { LiveProductPage } from '@/components/LiveProductPage';
 import { Gallery, QuoteBox, SizeProvider } from '@/components/ProductBuy';
 import { ProductGuard } from '@/components/Hidable';
+import { ProductFresh } from '@/components/ProductFresh';
 import { ProductGrid } from '@/components/ProductCard';
 import { Breadcrumbs, JsonLd } from '@/components/Section';
 import { site, waLink } from '@/data/site';
@@ -93,6 +94,7 @@ export default async function ProductPage({ params }: Params) {
       />
 
       <ProductGuard handle={p.handle}>
+      <ProductFresh handle={p.handle} updatedAt={p.updatedAt}>
       <div className="wrap pt-6">
         <Breadcrumbs
           items={[{ href: '/', label: 'Home' }, cat ? { href: `/collections/${cat.handle}/`, label: cat.title } : { href: '/collections/all/', label: 'Products' }, { label: p.name }]}
@@ -242,6 +244,7 @@ export default async function ProductPage({ params }: Params) {
           </div>
         </section>
       )}
+      </ProductFresh>
       </ProductGuard>
     </>
   );

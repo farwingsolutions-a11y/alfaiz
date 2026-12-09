@@ -27,11 +27,11 @@ function handleFromUrl(): string {
   return h === '_live' ? '' : h;
 }
 
-export function LiveProductPage() {
+export function LiveProductPage({ handle: fixed = '' }: { handle?: string } = {}) {
   const [p, setP] = useState<FullProduct | null | undefined>(undefined);
 
   useEffect(() => {
-    const handle = handleFromUrl();
+    const handle = fixed || handleFromUrl();
     if (!handle) {
       setP(null);
       return;
@@ -44,7 +44,7 @@ export function LiveProductPage() {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [fixed]);
 
   const title = p ? fullName(p.name, p.brand) : '';
   useEffect(() => {
