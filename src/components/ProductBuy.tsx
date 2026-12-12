@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { createContext, useContext, useState, type ReactNode } from 'react';
 import { site, waLink } from '@/data/site';
-import { fullName, imgUrl, priceLabel } from '@/lib/format';
+import { fullName, imgUrl, priceLabel, srcSet } from '@/lib/format';
 import type { Img } from '@/lib/types';
 import { Icon } from './Icons';
 import { useQuote } from './QuoteProvider';
@@ -18,8 +18,13 @@ export function Gallery({ images, name }: { images: Img[]; name: string }) {
           <img
             key={cur.src}
             src={imgUrl(cur.src, 900)}
+            srcSet={srcSet(cur.src, [400, 600, 900])}
+            sizes="(min-width: 1024px) 520px, 92vw"
+            width={900}
+            height={900}
             alt={cur.alt || name}
             fetchPriority="high"
+            decoding="async"
             className="anim-fade size-full object-contain [animation-duration:.35s]"
           />
         ) : (

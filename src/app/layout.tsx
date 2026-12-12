@@ -53,7 +53,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{var d=document.documentElement;d.classList.add('has-js');if(sessionStorage.getItem('fz-splash'))d.classList.add('no-splash');else{sessionStorage.setItem('fz-splash','1');setTimeout(function(){d.classList.add('no-splash')},4500)}}catch(e){}",
+              "try{var d=document.documentElement;d.classList.add('has-js');if(sessionStorage.getItem('fz-splash')||location.pathname!=='/'||!matchMedia('(min-width:1024px)').matches)d.classList.add('no-splash');else{sessionStorage.setItem('fz-splash','1');setTimeout(function(){d.classList.add('no-splash')},4500)}}catch(e){}",
           }}
         />
         <LiveContentProvider>
