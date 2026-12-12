@@ -8,11 +8,14 @@ export type SizeGroup = {
   /** shown under the group's card in lists, e.g. "7 sizes · 100L to 500L" */
   range: string;
   items: { handle: string; label: string }[];
+  /** true = every item keeps its own card in lists (the buttons still show on each product page) */
+  split?: boolean;
 };
 
 export const sizeGroups: SizeGroup[] = [
   {
     id: 'tuf-air-compressor',
+    split: true,
     title: 'TUF Tool Air Compressor',
     range: '7 sizes · 100L to 500L',
     items: [
@@ -27,6 +30,7 @@ export const sizeGroups: SizeGroup[] = [
   },
   {
     id: 'tuf-twin-pump',
+    split: true,
     title: 'TUF Tool Twin Pump Air Compressor',
     range: '3 sizes · 500L to 1000L',
     items: [
@@ -37,6 +41,7 @@ export const sizeGroups: SizeGroup[] = [
   },
   {
     id: 'ferrara-ec-ecw',
+    split: true,
     title: 'Ferrara Belt-Driven Air Compressor',
     range: '6 sizes · 100L to 270L',
     items: [
@@ -50,6 +55,7 @@ export const sizeGroups: SizeGroup[] = [
   },
   {
     id: 'ferrara-pr-500',
+    split: true,
     title: 'Ferrara PR 500 Air Compressor',
     range: '3 sizes · 5.5HP to 10HP',
     items: [
@@ -60,6 +66,7 @@ export const sizeGroups: SizeGroup[] = [
   },
   {
     id: 'ferrara-ttd',
+    split: true,
     title: 'Ferrara Twin Pump Air Compressor',
     range: '4 sizes · 500L to 900L',
     items: [
@@ -71,6 +78,7 @@ export const sizeGroups: SizeGroup[] = [
   },
   {
     id: 'ferrara-ps',
+    split: true,
     title: 'Ferrara Oil-Free Silent Air Compressor',
     range: '3 models · 4L to 6L',
     items: [
@@ -81,6 +89,7 @@ export const sizeGroups: SizeGroup[] = [
   },
   {
     id: 'ferrara-rotary-screw',
+    split: true,
     title: 'Ferrara Rotary Screw Air Compressor with Dryer',
     range: '3 sizes · 10HP to 20HP',
     items: [
@@ -97,18 +106,6 @@ export const sizeGroups: SizeGroup[] = [
       { handle: 'electric-chain-hoist-with-electric-trolley-1-ton', label: '1 ton' },
       { handle: 'electric-chain-hoist-with-electric-trolley-2-ton', label: '2 ton' },
       { handle: 'electric-chain-hoist-with-electric-trolley-5-ton', label: '5 ton' },
-    ],
-  },
-  {
-    id: 'vlx-pressure-washer',
-    title: 'VLX High Pressure Washer',
-    range: '5 models · 110 to 248 bar',
-    items: [
-      { handle: 'vlx-high-pressure-washer-1-8kw-110bar-model-ve590', label: '1.8kW · 110 bar · VE590' },
-      { handle: 'vlx-high-pressure-washer-2-2kw-140bar-model-ve160', label: '2.2kW · 140 bar · VE160' },
-      { handle: 'vlx-high-pressure-washer-3-7kw-180bar-model-ve200', label: '3.7kW · 180 bar · VE200' },
-      { handle: 'vlx-high-pressure-washer-7-5kw-248bar-model-ve260', label: '7.5kW · 248 bar · VE260' },
-      { handle: 'vlx-high-pressure-washer-diesel-10hp-248bar-model-vd260', label: 'Diesel · 10HP · 248 bar · VD260' },
     ],
   },
   {
@@ -143,6 +140,7 @@ export const sizeGroups: SizeGroup[] = [
   },
   {
     id: 'texmo-tdwmp-4-inch',
+    split: true,
     title: 'Texmo TDWMP 4-Inch Submersible Pump Motor',
     range: '4 models · 0.75 to 2.2 kW',
     items: [

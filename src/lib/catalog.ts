@@ -101,7 +101,7 @@ export function collapseGroups(list: ListItem[]): ListItem[] {
   const out: ListItem[] = [];
   for (const it of list) {
     const g = groupOf(it.handle);
-    if (!g) {
+    if (!g || g.split) {
       out.push(it);
       continue;
     }

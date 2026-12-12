@@ -102,14 +102,13 @@ export function QuoteBox({
   /** size/model links for products listed as separate pages (see SizePicker) */
   picker?: ReactNode;
 }) {
-  const [qty, setQty] = useState(1);
+  const qty = 1; // quantity is set in the cart / agreed on the quote
   const { size, setNeedSize } = useContext(SizeContext);
   const [added, setAdded] = useState(false);
   const { add } = useQuote();
   const title = fullName(item.name, item.brand) + (size ? ` – ${size}` : '');
   const url = `${site.url}/products/${item.handle}/`;
-  const msg = `Hello Al Faiz, I'm interested in ${qty} × ${title}. Please share price and availability.\n${url}`;
-  const setSafe = (n: number) => setQty(Math.max(1, Math.min(9999, Math.round(n) || 1)));
+  const msg = `Hello Al Faiz, I'm interested in ${title}. Please share price and availability.\n${url}`;
 
   return (
     <div className="card flex flex-col gap-5 p-5 sm:p-6">
@@ -123,27 +122,11 @@ export function QuoteBox({
       {picker}
       <SizeChooser sizes={sizes} />
 
-      <div className="flex flex-wrap items-center gap-3">
-        <label htmlFor="qty" className="text-sm font-medium">
-          Quantity
-        </label>
-        <div className="inline-flex h-12 items-center overflow-hidden rounded-[10px] border border-line focus-within:border-ink">
-          <button type="button" onClick={() => setSafe(qty - 1)} aria-label="Decrease quantity" className="grid h-full w-12 place-items-center hover:bg-paper">
-            <Icon name="minus" size={16} strokeWidth={2} />
-          </button>
-          <input
-            id="qty"
-            inputMode="numeric"
-            value={qty}
-            onChange={(e) => setSafe(Number(e.target.value.replace(/\D/g, '')))}
-            className="h-full w-14 border-x border-line-soft text-center text-base font-semibold outline-none"
-          />
-          <button type="button" onClick={() => setSafe(qty + 1)} aria-label="Increase quantity" className="grid h-full w-12 place-items-center hover:bg-paper">
-            <Icon name="plus" size={16} strokeWidth={2} />
-          </button>
+      {!available && (
+        <div>
+          <span className="rounded-md bg-ink px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white">Sold out — ask for lead time</span>
         </div>
-        {!available && <span className="rounded-md bg-ink px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white">Sold out — ask for lead time</span>}
-      </div>
+      )}
 
       <div className="flex flex-col gap-2.5">
         <button
@@ -161,7 +144,7 @@ export function QuoteBox({
         >
           <span className="flex items-center gap-2.5">
             <Icon name={added ? 'check' : 'cart'} size={18} />
-            {added ? `Added ${qty} to cart` : 'Add to cart'}
+            {added ? 'Added to cart' : 'Add to cart'}
           </span>
           <span className="btn-chev">
             <Icon name="arrow" size={16} strokeWidth={2.2} />
