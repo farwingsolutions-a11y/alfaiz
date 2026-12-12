@@ -17,7 +17,7 @@ import { keySpecs, splitSpecs } from '@/lib/specs';
 import { ReadMore } from '@/components/ReadMore';
 import { SpecTables } from '@/components/SpecTables';
 import { SizePicker } from '@/components/SizePicker';
-import { sizesFor } from '@/data/size-groups';
+import { canonicalHandle, sizesFor } from '@/data/size-groups';
 
 type Params = { params: Promise<{ handle: string }> };
 
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!p) return {};
   const title = fullName(p.name, p.brand);
   // a duplicate product points Google at the page that stays (it also 301s there — src/data/redirects.mjs)
-  const canonical = productAliases[p.handle] || p.handle;
+  const canonical = productAliases[p.handle] || canonicalHandle(p.handle);
   return {
     title: seoTitle(title, p.type || primaryCategory(p)?.title),
     description: seoDescription(p.summary || p.title, title),

@@ -114,7 +114,7 @@ export function HomeIntro() {
 }
 
 const DEALER_LINKS: { href: string; title: string; note: string }[] = [
-  { href: '/collections/dewalt/', title: 'DeWALT dealers in UAE', note: 'Drills, grinders, saws and cordless kits' },
+  { href: '/collections/dewalt/', title: 'Authorized DeWALT dealer in UAE', note: 'Drills, grinders, saws and cordless kits' },
   { href: '/collections/makita/', title: 'Makita dealers in UAE', note: 'Power tools and cordless batteries' },
   { href: '/pages/kiswel-welding-rods-uae/', title: 'Kiswel welding rods in UAE', note: 'E6013 and E7018 electrodes' },
   { href: '/pages/golden-bridge-welding-rods-uae/', title: 'Golden Bridge welding rods in UAE', note: 'E6013 electrodes' },

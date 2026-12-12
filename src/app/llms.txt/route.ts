@@ -28,7 +28,7 @@ export function GET() {
     line('Bulk and special product requests', '/pages/bulk-special-product-request/'),
     '',
     '## Dealer and supplier pages',
-    line('DeWALT dealers in UAE', '/collections/dewalt/', 'DeWALT power tools supplied from Sharjah'),
+    line('Authorized DeWALT dealer in UAE', '/collections/dewalt/', 'Al Faiz is an authorized DeWALT dealer and supplier. Genuine DeWALT power tools supplied from Sharjah'),
     line('Makita dealers in UAE', '/collections/makita/', 'Makita power tools supplied from Sharjah'),
     line('Kiswel welding rod dealers in UAE', '/pages/kiswel-welding-rods-uae/', 'Kiswel 6013 and 7018 welding electrodes'),
     line('Golden Bridge welding rod suppliers in UAE', '/pages/golden-bridge-welding-rods-uae/', 'Golden Bridge E6013 welding electrodes'),

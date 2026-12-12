@@ -178,7 +178,7 @@ export default async function CollectionPage({ params }: Params) {
                   {seo.related.map(([h, label], n) => (
                     <span key={h}>
                       {n > 0 && ' · '}
-                      <Link href={`/collections/${h}/`} className="text-accent underline-offset-2 hover:underline">
+                      <Link href={h.startsWith('/') ? h : `/collections/${h}/`} className="text-accent underline-offset-2 hover:underline">
                         {label}
                       </Link>
                     </span>

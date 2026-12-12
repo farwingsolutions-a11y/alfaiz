@@ -18,9 +18,9 @@ export type CollectionSeo = {
 
 export const collectionSeo: Record<string, CollectionSeo> = {
   edon: {
-    title: 'Edon Welding Machines UAE – MMA & TIG',
+    title: 'Edon Welders UAE – MMA & TIG, Get Price',
     description:
-      'Edon inverter welding machines in the UAE: portable MMA stick welders, TIG-200 and AC/DC WSME-200 for aluminium. Sharjah supplier – request a quote today.',
+      'Edon inverter welders in the UAE: MMA stick, TIG-200 and AC/DC aluminium TIG. Pick a model and get a price on WhatsApp +971 55 858 4900.',
     guide: {
       heading: 'Edon welding machines for UAE workshops and sites',
       paragraphs: [
@@ -37,7 +37,7 @@ export const collectionSeo: Record<string, CollectionSeo> = {
   clarke: {
     title: 'Clarke Tools UAE – Generators, Washers',
     description:
-      'Clarke tools and equipment in the UAE: generators, cement mixers, pressure washers, welders and Pro+ cordless tools. Sharjah supplier – quotes on request.',
+      'Clarke generators, cement mixers, pressure washers and welders in the UAE. Genuine stock from Sharjah – WhatsApp +971 55 858 4900 for a quote.',
     guide: {
       heading: 'Clarke tools and equipment in the UAE',
       paragraphs: [
@@ -51,7 +51,7 @@ export const collectionSeo: Record<string, CollectionSeo> = {
   selpro: {
     title: 'Selpro Floor Jacks & Jack Stands UAE',
     description:
-      'Selpro hydraulic floor jacks, low-profile jacks and jack stands with safety locks, 3 to 6 tonnes, for garages and fleets in the UAE. Sharjah supplier.',
+      'Selpro hydraulic floor jacks and jack stands, 3 to 6 tonnes, for garages and fleets in the UAE. Get a price on WhatsApp +971 55 858 4900.',
     guide: {
       heading: 'Selpro garage lifting equipment',
       paragraphs: [
@@ -63,7 +63,7 @@ export const collectionSeo: Record<string, CollectionSeo> = {
   vaultex: {
     title: 'Vaultex Safety Gloves & Coveralls UAE',
     description:
-      'Vaultex safety products in the UAE: leather and coated gloves, cotton and twill coveralls, safety vests and workwear for sites and plants. Sharjah supplier.',
+      'Vaultex gloves, coveralls, vests and workwear for sites and plants in the UAE. Bulk orders welcome – WhatsApp +971 55 858 4900 for prices.',
     guide: {
       heading: 'Vaultex PPE and workwear',
       paragraphs: ['Vaultex workwear and gloves are widely used on UAE sites. The range covers leather palm gloves, coated grip gloves, 100% cotton and twill coveralls with reflective trim, and safety vests. Ask for bulk pricing on larger orders.'],
@@ -72,7 +72,7 @@ export const collectionSeo: Record<string, CollectionSeo> = {
   'caster-wheels': {
     title: 'Heavy Duty Caster & Trolley Wheels UAE',
     description:
-      'Heavy-duty swivel and fixed caster wheels in the UAE: rubber and EPDM trolley wheels for racks, equipment and furniture. Sharjah supplier – quotes on request.',
+      'Heavy-duty swivel and fixed caster wheels, rubber and EPDM trolley wheels in the UAE. Send size and load, get a quote: +971 55 858 4900.',
     guide: {
       heading: 'Choosing heavy duty caster and trolley wheels',
       paragraphs: [
@@ -86,23 +86,31 @@ export const collectionSeo: Record<string, CollectionSeo> = {
     ],
   },
   dewalt: {
-    title: 'DeWALT Dealers in UAE – Sharjah Supplier',
+    title: 'Authorized DeWALT Dealers in UAE – Get a Quote',
     description:
-      'DeWALT dealer and supplier in the UAE: genuine 18V XR and 54V FLEXVOLT cordless, SDS hammers, breakers, grinders and saws, with warranty. Sharjah.',
+      'Authorized DeWALT dealer in the UAE: genuine 18V XR, 54V FLEXVOLT and 110V tools, SDS hammers, breakers, grinders and saws, with warranty. Quote: +971 55 858 4900.',
     guide: {
-      heading: 'DeWALT dealers in UAE: tools supplied from Sharjah',
+      heading: 'Authorized DeWALT dealers in UAE: genuine tools from Sharjah',
       paragraphs: [
-        'DeWALT is our largest brand: drills and hammer drills, impact drivers and wrenches, SDS Plus and SDS Max hammers and breakers, grinders, chop saws and accessories. Every tool is genuine and comes with warranty.',
-        'Buying for a contractor or a trade account? Send a quote request with quantities and we will reply with pricing and availability.',
+        'Al Faiz is an authorized DeWALT dealer and supplier in the UAE, and DeWALT is our largest brand, with about 100 tools listed. The range covers cordless drills, hammer drills and impact drivers, 18V and 54V FLEXVOLT cordless tools, SDS Plus and SDS Max rotary hammers, demolition and chipping hammers, angle grinders, chop saws, circular and reciprocating saws, routers, planers, impact wrenches, laser levels and SDS drill bits.',
+        'Every tool is genuine DeWALT and comes with warranty. Cordless models include 18V XR and 54V FLEXVOLT, and we also list 110V corded models for sites and workshops that run on 110V. Check the voltage in each product name and ask us if you are unsure which suits your site.',
+        'Prices are on request. Open a tool, add it to your quote list or WhatsApp +971 55 858 4900 with the model and quantity, and we reply with pricing and availability. Trade accounts, contractors and fleets are welcome, and bulk orders are quoted per quantity.',
       ],
     },
-    faqs: [{ q: 'Are your DeWALT tools genuine?', a: 'Yes. We supply genuine DeWALT tools with warranty.' }],
-    related: [['drill-bits', 'SDS drill bits'], ['abrasives', 'Cutting and grinding discs'], ['makita', 'Makita tools']],
+    faqs: [
+      { q: 'Are you an authorized DeWALT dealer in the UAE?', a: 'Yes. Al Faiz is an authorized DeWALT dealer and supplier. We supply genuine DeWALT power tools, accessories and drill bits from Sharjah to contractors, workshops and traders across the UAE. Send a quote request with the model and quantity.' },
+      { q: 'Are your DeWALT tools genuine?', a: 'Yes. We supply genuine DeWALT tools with warranty.' },
+      { q: 'How do I get a DeWALT price?', a: 'Prices are on request. Add the tools to your quote list or WhatsApp +971 55 858 4900 with the model code and quantity, and we reply with pricing and availability.' },
+      { q: 'Which DeWALT cordless tools do you have?', a: '18V XR drills, hammer drills, impact drivers, angle grinders, reciprocating and circular saws, and 54V FLEXVOLT models. Browse the list on this page or ask us for a specific model.' },
+      { q: 'Do you stock SDS rotary hammers and demolition hammers?', a: 'Yes. SDS Plus rotary hammers, SDS Max rotary hammers, 5.9 kg and 10 kg demolition hammers and chipping hammers are listed, plus SDS drill bits.' },
+      { q: 'Do you supply DeWALT in bulk for contractors?', a: 'Yes. Send the models and quantities for a bulk quote. We supply contractors, workshops and traders across the UAE.' },
+    ],
+    related: [['/pages/dewalt-cordless-drills-uae/', 'DeWALT cordless drills'], ['/pages/dewalt-sds-rotary-hammers-uae/', 'DeWALT SDS hammers'], ['/pages/dewalt-angle-grinders-uae/', 'DeWALT angle grinders'], ['/pages/dewalt-impact-wrenches-uae/', 'DeWALT impact wrenches'], ['/pages/dewalt-saws-uae/', 'DeWALT saws'], ['drill-bits', 'SDS drill bits'], ['abrasives', 'Cutting and grinding discs'], ['makita', 'Makita tools']],
   },
   makita: {
     title: 'Makita Dealers in UAE – Sharjah Supplier',
     description:
-      'Makita dealer and supplier in the UAE: genuine 18V LXT and 40V max XGT cordless, SDS hammers, breakers, saws, sanders and mixers, with warranty. Sharjah.',
+      'Makita dealer in the UAE: genuine 18V LXT and 40V XGT cordless tools, SDS hammers, breakers and saws, with warranty. Quote: +971 55 858 4900.',
     guide: {
       heading: 'Makita dealers in UAE: power tools from Sharjah',
       paragraphs: ['From compact 18V LXT drills to 40V max XGT impact wrenches, rotary hammers and breakers, plus corded demolition tools, bench grinders and mixers. Send a quote request for pricing and availability.'],
@@ -112,7 +120,7 @@ export const collectionSeo: Record<string, CollectionSeo> = {
   mesh: {
     title: 'Wire Mesh Suppliers in UAE – GI, PVC, SS',
     description:
-      'Wire mesh supplier in the UAE: welded, woven, perforated, expanded and hexagonal mesh, chain link fence and binding wire in GI, PVC-coated and stainless steel.',
+      'Wire mesh in the UAE: welded, perforated, woven, chain link and binding wire in GI, PVC and SS. Rolls and sheets – quote on WhatsApp +971 55 858 4900.',
     guide: {
       heading: 'Wire mesh for fencing, guards, filtration and construction',
       paragraphs: [
@@ -130,7 +138,7 @@ export const collectionSeo: Record<string, CollectionSeo> = {
   fastners: {
     title: 'Fasteners, Bolts & Nuts Supplier UAE',
     description:
-      'Fasteners supplier in the UAE: MS and stainless steel bolts, nuts, washers, Allen bolts and locking nuts in metric sizes for construction and industry.',
+      'Bolts, nuts, washers and Allen bolts in MS and stainless steel, metric sizes, for construction and industry. Quote on WhatsApp +971 55 858 4900.',
     guide: {
       heading: 'Bolts, nuts and washers in metric sizes',
       paragraphs: [

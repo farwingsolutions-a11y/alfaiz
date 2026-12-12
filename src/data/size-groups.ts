@@ -10,6 +10,8 @@ export type SizeGroup = {
   items: { handle: string; label: string }[];
   /** true = every item keeps its own card in lists (the buttons still show on each product page) */
   split?: boolean;
+  /** near-identical sizes: every page of the group points Google (rel=canonical) at this handle, and only it is in the sitemap */
+  canonical?: string;
 };
 
 export const sizeGroups: SizeGroup[] = [
@@ -110,6 +112,7 @@ export const sizeGroups: SizeGroup[] = [
   },
   {
     id: 'dewalt-sds-drill-bit',
+    canonical: 'dewalt-sds-drill-bit-10mm-x-160mm-concrete-masonry-hammer-drill-bit-uae',
     title: 'DeWalt SDS Drill Bit',
     range: '23 sizes · 6 to 22 mm',
     items: [
@@ -156,6 +159,9 @@ const byHandle = new Map<string, SizeGroup>();
 for (const g of sizeGroups) for (const i of g.items) byHandle.set(i.handle, g);
 
 export const groupOf = (handle: string): SizeGroup | undefined => byHandle.get(handle);
+
+/** The page Google should index for this product when its group has one canonical page; otherwise the product itself. */
+export const canonicalHandle = (handle: string): string => byHandle.get(handle)?.canonical || handle;
 
 /** One product sold in several sizes (one page). The visitor picks the size on the page and it goes into the cart and WhatsApp message. */
 const productSizes: Record<string, string[]> = {
