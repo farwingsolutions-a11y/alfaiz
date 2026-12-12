@@ -20,7 +20,7 @@ export function CollectionView({
   brandFacets: Facet[];
   categoryFacets: Facet[];
   /** which products added after the last build belong here: a collection handle ('all' = everything) or an industry slug */
-  live?: { collection?: string; industry?: string };
+  live?: { collection?: string; industry?: string; cats?: string[] };
 }) {
   const hidden = useHidden();
   const fresh = useNewProducts();
@@ -30,7 +30,7 @@ export function CollectionView({
     const have = new Set(items.map((i) => i.handle));
     const catSet = new Set(categoryFacets.map((f) => f.handle));
     const extra: ListItem[] = fresh
-      .filter((p) => !have.has(p.handle) && (live.industry ? p.industries.includes(live.industry) : !!live.collection && (live.collection === 'all' || p.collections.includes(live.collection))))
+      .filter((p) => !have.has(p.handle) && (live.industry ? p.industries.includes(live.industry) || p.collections.some((c) => live.cats?.includes(c)) : !!live.collection && (live.collection === 'all' || p.collections.includes(live.collection))))
       .map((p) => ({
         handle: p.handle,
         name: p.name,

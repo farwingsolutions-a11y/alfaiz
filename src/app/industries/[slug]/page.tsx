@@ -16,13 +16,11 @@ export function generateStaticParams() {
 
 const find = (slug: string) => industries.find((i) => i.slug === slug);
 
-/** Products tagged with this industry in Supabase; until some are tagged, products from its usual categories. */
+/** Everything tagged with this industry in Supabase PLUS every product from its usual categories (so one tagged product never hides the rest). */
 function productsFor(slug: string) {
   const it = find(slug)!;
-  const tagged = products.filter((p) => p.industries?.includes(slug));
-  if (tagged.length) return tagged;
   const cats: readonly string[] = it.cats;
-  return products.filter((p) => p.collections.some((c) => cats.includes(c)));
+  return products.filter((p) => p.industries?.includes(slug) || p.collections.some((c) => cats.includes(c)));
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
@@ -63,7 +61,7 @@ export default async function IndustryPage({ params }: Params) {
 
       <section className="py-10">
         <div className="wrap">
-          <CollectionView items={collapseGroups(list.map(toListItem))} brandFacets={facets.brands} categoryFacets={facets.categories} live={{ industry: slug }} />
+          <CollectionView items={collapseGroups(list.map(toListItem))} brandFacets={facets.brands} categoryFacets={facets.categories} live={{ industry: slug, cats: it.cats }} />
         </div>
       </section>
 
