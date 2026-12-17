@@ -207,6 +207,7 @@ export function makeDefaults(s: Settings, brandNames?: string[]): Omit<SiteConte
       { handle: 'mesh', title: 'Mesh' },
       { handle: 'welding', title: 'Welding' },
       { handle: 'construction-tools', title: 'Construction Tools' },
+      { handle: 'manhole-covers', title: 'Manhole Covers', image: 'https://res.cloudinary.com/o29bwz7m/image/upload/f_auto,q_auto,w_600/alfaiz/products/manhole-aluminium-recessed.jpg' },
       { handle: 'wood-works', title: 'Wood Works' },
       { handle: 'scaffolding', title: 'Scaffolding' },
     ],
