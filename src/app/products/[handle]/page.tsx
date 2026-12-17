@@ -51,7 +51,7 @@ export default async function ProductPage({ params }: Params) {
   if (!p) notFound();
 
   const cat = primaryCategory(p);
-  const rel = related(p, 4).map((r) => toCard(r));
+  const rel = related(p, 8).map((r) => toCard(r));
   // buying guides that link to this product or its categories
   const guides = guidesFor({ strong: [`/products/${p.handle}/`], weak: [primaryCategory(p)?.handle, p.brandHandle].filter(Boolean).map((h) => `/collections/${h}/`) }, 2);
   const title = fullName(p.name, p.brand);

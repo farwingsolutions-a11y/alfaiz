@@ -33,17 +33,30 @@ export function primaryCategory(p: Product): Collection | undefined {
 }
 
 export function related(p: Product, n = 4): Product[] {
-  const out: Product[] = [];
+  // mixed picks: round-robin across category / brand / collections so the row is varied, not 4 siblings
   const seen = new Set([p.handle]);
-  const pools = [primaryCategory(p)?.handle, p.brandHandle, ...p.collections].filter((h): h is string => !!h);
-  for (const h of pools) {
-    for (const q of productsIn(h)) {
-      if (out.length >= n) return out;
-      if (!seen.has(q.handle)) {
-        seen.add(q.handle);
-        out.push(q);
+  const pools = Array.from(new Set([primaryCategory(p)?.handle, p.brandHandle, ...p.collections].filter((h): h is string => !!h)))
+    .map((h) => productsIn(h).filter((q) => q.handle !== p.handle));
+  let seed = 0;
+  for (const ch of p.handle) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+  const out: Product[] = [];
+  const idx = pools.map((pool, i) => (pool.length ? (seed + i * 7919) % pool.length : 0));
+  for (let round = 0; round < n * 4 && out.length < n; round++) {
+    let progressed = false;
+    for (let i = 0; i < pools.length && out.length < n; i++) {
+      const pool = pools[i];
+      for (let t = 0; t < pool.length; t++) {
+        const q = pool[(idx[i] + t) % pool.length];
+        if (!seen.has(q.handle)) {
+          seen.add(q.handle);
+          out.push(q);
+          idx[i] = (idx[i] + t + 1) % pool.length;
+          progressed = true;
+          break;
+        }
       }
     }
+    if (!progressed) break;
   }
   return out;
 }
