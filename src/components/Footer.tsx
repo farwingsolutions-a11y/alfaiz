@@ -70,6 +70,7 @@ export function Footer() {
             <Link href="/pages/faq/" className="hover:text-white">FAQ</Link>
             <Link href="/blog/" className="hover:text-white">Blog</Link>
             <Link href="/cart/" className="hover:text-white">Cart</Link>
+            <Link href="/pricing/" className="hover:text-white">Pricing &amp; Quotes</Link>
             <Link href="/pages/bulk-special-product-request/" className="hover:text-white">Bulk &amp; Special Requests</Link>
             <Link href="/pages/contact/" className="hover:text-white">Contact</Link>
           </nav>

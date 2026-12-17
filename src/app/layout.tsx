@@ -13,6 +13,7 @@ import { LiveContentProvider } from '@/lib/live-content';
 import { QuoteProvider } from '@/components/QuoteProvider';
 import { SiteChrome } from '@/components/SiteChrome';
 import { VisitTracker } from '@/components/VisitTracker';
+import { WebMcp } from '@/components/WebMcp';
 import { menuCollections, products } from '@/lib/catalog';
 import { site } from '@/data/site';
 
@@ -77,6 +78,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <ChatWidget />
             <FxRuntime />
             <VisitTracker />
+            <WebMcp />
           </SiteChrome>
         </QuoteProvider>
         </LiveContentProvider>

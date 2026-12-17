@@ -25,6 +25,8 @@ export function GET() {
     line('About us', '/pages/about-us/'),
     line('Contact', '/pages/contact/'),
     line('FAQ', '/pages/faq/'),
+    line('Pricing and quotes', '/pricing/', 'how prices and quotes work (prices on request)'),
+    line('Homepage as Markdown', '/index.md'),
     line('Bulk and special product requests', '/pages/bulk-special-product-request/'),
     '',
     '## Dealer and supplier pages',

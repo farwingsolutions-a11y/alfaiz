@@ -7,7 +7,8 @@ const GEO = { latitude: 25.3194, longitude: 55.4003 };
 export function storeSchema() {
   return {
     '@context': 'https://schema.org',
-    '@type': ['HardwareStore', 'Organization'],
+    '@type': 'HardwareStore',
+    parentOrganization: { '@id': `${site.url}/#organization` },
     '@id': `${site.url}/#store`,
     name: site.name,
     legalName: site.legal,
@@ -27,6 +28,32 @@ export function storeSchema() {
     geo: { '@type': 'GeoCoordinates', ...GEO },
     areaServed: ['AE', 'OM', 'SA', 'IQ', 'MV', 'CD', 'KE', 'MU'],
     hasMap: site.mapsUrl,
+    sameAs: [site.instagram],
+  };
+}
+
+/** Plain Organization node (first JSON-LD block on the home page) so crawlers and agents read name, url, phone and address directly. */
+export function organizationSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': `${site.url}/#organization`,
+    name: site.name,
+    legalName: site.legal,
+    url: site.url,
+    logo: `${site.url}/icon.svg`,
+    image: `${site.url}/images/hero.jpg`,
+    telephone: site.phone,
+    email: site.email,
+    foundingDate: String(site.since),
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: site.street,
+      addressLocality: site.city,
+      addressRegion: 'Sharjah',
+      addressCountry: 'AE',
+    },
+    contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', telephone: site.phone, email: site.email, areaServed: 'AE' }],
     sameAs: [site.instagram],
   };
 }

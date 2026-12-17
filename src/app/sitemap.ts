@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: u('/pages/about-us/'), changeFrequency: 'monthly', priority: 0.5 },
     { url: u('/pages/contact/'), changeFrequency: 'monthly', priority: 0.5 },
     { url: u('/pages/faq/'), changeFrequency: 'monthly', priority: 0.5 },
+    { url: u('/pricing/'), changeFrequency: 'monthly', priority: 0.6 },
     { url: u('/pages/kiswel-welding-rods-uae/'), changeFrequency: 'monthly', priority: 0.8 },
     { url: u('/pages/golden-bridge-welding-rods-uae/'), changeFrequency: 'monthly', priority: 0.8 },
     { url: u('/pages/mesh-suppliers-uae/'), changeFrequency: 'monthly', priority: 0.8 },

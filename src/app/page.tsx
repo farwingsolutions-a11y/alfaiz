@@ -3,8 +3,8 @@ import { BrandMarquee, Categories, Edit, Faq, Featured, Hero, Industries, Testim
 import { HomeDealers, HomeGuides, HomeIntro } from '@/components/home/Answers';
 import { JsonLd } from '@/components/Section';
 import { faqs, site } from '@/data/site';
-import { storeSchema } from '@/data/schema';
-import { syncedAt } from '@/lib/catalog';
+import { organizationSchema, storeSchema } from '@/data/schema';
+import { products, syncedAt } from '@/lib/catalog';
 
 const TITLE = 'Tools & Hardware Supplier in UAE | Al Faiz Hardware';
 const DESCRIPTION = `Power tools, air compressors, welding, non-sparking tools and safety gear from DeWALT, Makita, Bosch and Milwaukee. Sharjah supplier to UAE trades since ${site.since}.`;
@@ -21,8 +21,12 @@ export const metadata: Metadata = {
 export default function Home() {
   const home = `${site.url}/`;
   const store = { '@id': `${site.url}/#store` };
+  // the same hand-picked products the "Featured products" section shows
+  const picked = products.filter((p) => p.featured).sort((a, b) => (a.featuredRank ?? 0) - (b.featuredRank ?? 0));
+  const featured = (picked.length ? picked : products.filter((p) => p.images.length)).slice(0, 8);
   return (
     <>
+      <JsonLd data={organizationSchema()} />
       <JsonLd data={storeSchema()} />
       <JsonLd
         data={{
@@ -61,6 +65,16 @@ export default function Home() {
               '@id': `${home}#breadcrumb`,
               itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: home }],
             },
+            ...featured.map((p) => ({
+              '@type': 'Product',
+              '@id': `${site.url}/products/${p.handle}/#product`,
+              name: p.name,
+              url: `${site.url}/products/${p.handle}/`,
+              ...(p.images[0]?.src ? { image: p.images[0].src } : {}),
+              ...(p.brand ? { brand: { '@type': 'Brand', name: p.brand } } : {}),
+              ...(p.subtitle ? { description: p.subtitle } : {}),
+              seller: store,
+            })),
             {
               '@type': 'FAQPage',
               '@id': `${home}#faq`,
