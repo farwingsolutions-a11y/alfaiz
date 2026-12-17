@@ -24,6 +24,19 @@ export function productsIn(handle: string): Product[] {
   return c ? c.products.map((h) => productMap.get(h)).filter((p): p is Product => !!p) : [];
 }
 
+/** Round-robin across categories so the first page of "All products" is a mix of tools, not 24 compressors in a row. */
+export function mixByCategory(list: Product[]): Product[] {
+  const groups = new Map<string, Product[]>();
+  for (const p of list) {
+    const k = primaryCategory(p)?.handle ?? '_';
+    (groups.get(k) ?? groups.set(k, []).get(k)!).push(p);
+  }
+  const lanes = [...groups.values()].sort((a, b) => b.length - a.length);
+  const out: Product[] = [];
+  for (let i = 0; out.length < list.length; i++) for (const lane of lanes) if (i < lane.length) out.push(lane[i]);
+  return out;
+}
+
 /** The most specific category a product sits in (smallest collection wins). */
 export function primaryCategory(p: Product): Collection | undefined {
   return p.collections

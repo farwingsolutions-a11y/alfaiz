@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { CollectionView } from '@/components/CollectionView';
 import { Breadcrumbs, JsonLd } from '@/components/Section';
 import { brandLogo, brandStrip, site } from '@/data/site';
-import { collections, facetsFor, getCollection, productsIn, collapseGroups, toListItem } from '@/lib/catalog';
+import { collections, facetsFor, getCollection, productsIn, mixByCategory, collapseGroups, toListItem } from '@/lib/catalog';
 import { guidesFor } from '@/lib/blog';
 import { PostCard } from '@/components/BlogCard';
 import { collectionSeo } from '@/data/seo';
@@ -71,7 +71,7 @@ export default async function CollectionPage({ params }: Params) {
   if (!i) notFound();
 
   const seo = collectionSeo[handle];
-  const list = productsIn(handle);
+  const list = handle === 'all' ? mixByCategory(productsIn(handle)) : productsIn(handle);
   const facets = facetsFor(list);
   const hasLogo = brandStrip.some((b) => b.handle === handle);
   const guides = handle === 'all' ? [] : guidesFor({ strong: [`/collections/${handle}/`], weak: list.map((p) => `/products/${p.handle}/`) }, 3);
